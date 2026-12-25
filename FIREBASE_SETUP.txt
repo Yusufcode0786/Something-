@@ -1,0 +1,30 @@
+=============================================================
+  Yusufcode Academy — Free Firebase Google Sign-In & Cloud Sync
+=============================================================
+
+1. Open https://console.firebase.google.com/ and click "Create a project".
+2. Click the Web icon (</>) to register your app and copy `firebaseConfig`:
+   - apiKey
+   - authDomain
+   - projectId
+   - appId
+3. In Firebase Console:
+   a) Build -> Authentication -> Get Started -> Sign-in method -> Enable "Google".
+   b) Build -> Firestore Database -> Create database.
+      Recommended Firestore Security Rules (each user reads/writes only their own doc):
+        rules_version = '2';
+        service cloud.firestore {
+          match /databases/{database}/documents {
+            match /users/{userId} {
+              allow read, write: if request.auth != null && request.auth.uid == userId;
+            }
+          }
+        }
+   c) Authentication -> Settings -> Authorized domains -> Add your hosting domain
+      (e.g., yourname.github.io, yoursite.netlify.app, or yourapp.web.app).
+4. Paste your Firebase keys either:
+   - Directly into `firebase-config.js`, OR
+   - Inside the app under: "Log in another way" -> "Live Firebase & Email OTP Setup".
+
+Note: Google Sign-In requires HTTPS (GitHub Pages, Firebase Hosting, Netlify, or localhost).
+When opened offline or via file://, the app automatically uses Local/Offline mode so it always works!

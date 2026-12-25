@@ -1,0 +1,56 @@
+=============================================================
+YUSUFCODE ACADEMY — V2 UPGRADE GUIDE (Simple Hinglish)
+=============================================================
+
+Is upgraded version mein aapke saare 10 courses aur 1,850 lessons
+100% safe rakhe gaye hain, aur ye important improvements kiye gaye hain:
+
+1. TO-THE-POINT SMART LEARNING (lessons.js)
+   - Pehle lesson ka text ek lambe paragraph jaisa aata tha aur
+     12 Python lessons "..." par beech mein cut ho rahe the.
+   - Ab saare 12 truncated lessons complete kar diye gaye hain.
+   - Har lesson ab teacher-style mein 3 saaf hisson mein dikhta hai:
+       * Main Idea (1-2 crisp lines)
+       * Key Points (clean bullet cards)
+       * Quick Tip / Yaad Rakhein (highlighted box)
+   - Upar "⚡ To-The-Point / Full Text" toggle button bhi hai.
+   - Example Code box mein "▶ Try in Editor" button add kiya gaya hai.
+
+2. FAST STARTUP + SAFE PYTHON WEB WORKER (pyodide-worker.js, terminal.js, app.js)
+   - Pyodide ab login/startup par load NAHI hota -> website turant khulti hai.
+   - Jab student pehli baar "Run" ya "Check" dabata hai tabhi Python load hota hai.
+   - HTTP/HTTPS par Python code isolated Web Worker mein chalta hai (DOM aur
+     localStorage safe rehte hain + infinite loop par 6 sec mein stop ho jata hai).
+   - Local file:// (TrebEdit preview) mein automatic safe fallback chalta hai.
+
+3. 2 PYTHON TEST BUGS FIXED (data/pythonBasic200.js, data/pythonAdv200.js)
+   - Python Basic Lesson 56 (Sets): sorted(set(names)) use kiya taaki set order
+     ki wajah se sahi code fail na ho.
+   - Python Advanced Lesson 35 (doctest): exact wording ke bajaye
+     TestResults(failed=0, attempted=2) verify hota hai.
+
+4. HONEST VERIFICATION BADGES (editor.js)
+   - Python tasks par "⚡ Live Python Run" badge dikhta hai.
+   - Non-Python tasks par "📝 Code Practice Check" badge dikhta hai.
+
+5. INSTANT SEARCH + CONTINUE LEARNING + PWA (search.js, manifest.json, sw.js)
+   - Home screen par 1,850 lessons ka instant search bar add kiya gaya hai.
+   - Last opened lesson ke liye "▶ Continue Learning" card automatically dikhta hai.
+   - Offline reading aur phone install ke liye manifest.json + sw.js add kiya gaya hai.
+
+6. TO-THE-POINT AI CODING GURU (chat.js)
+   - AI Tutor ab lambe essays nahi likhega; seedha 3 steps mein samjhayega:
+     (1) Seedha Matlab, (2) Simple Example, (3) Quick Tip.
+
+7. PRODUCTION FIREBASE SECURITY RULES (Jab online publish karein)
+   Firestore -> Rules tab mein ye paste karein:
+
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{userId}/{document=**} {
+         allow read, write: if request.auth != null && request.auth.uid == userId;
+       }
+     }
+   }
+=============================================================

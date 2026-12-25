@@ -1,0 +1,127 @@
+/* Home screen: Gamified Duo progress card & 3D tactile course level cards */
+.header {
+    padding: 18px 18px 12px;
+}
+.header h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--duo-text);
+    letter-spacing: -0.02em;
+}
+.header p {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--duo-muted);
+    margin-top: 4px;
+}
+
+.progress-card {
+    background: var(--duo-surface);
+    margin: 4px 15px 18px 15px;
+    padding: 16px;
+    border-radius: var(--duo-radius);
+    border: 2px solid var(--duo-border);
+    box-shadow: 0 4px 0 var(--duo-lip);
+    display: flex;
+    align-items: center;
+}
+.circle {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 5px solid var(--duo-accent);
+    background: var(--duo-accent-soft);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    color: var(--duo-accent-dark);
+    font-size: 15px;
+    margin-right: 15px;
+}
+.progress-text h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--duo-text);
+}
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    margin-top: 9px;
+    overflow: hidden;
+}
+.progress-fill {
+    width: 0%;
+    height: 12px;
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+
+.section-title {
+    margin: 10px 16px 14px;
+    font-size: 18px;
+    color: var(--duo-text);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 0 15px 16px;
+}
+.course-card {
+    padding: 20px 14px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.course-card:active {
+    transform: translateY(3px);
+}
+.course-card h3 {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+.course-card p {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #475569;
+}
+
+/* Gamified Duo 3D Level Cards */
+.basic {
+    background: #dbeafe;
+    border: 2px solid #93c5fd;
+    box-shadow: 0 4px 0 #60a5fa;
+}
+.basic:active { box-shadow: 0 1px 0 #60a5fa; }
+
+.intermediate {
+    background: #dcfce7;
+    border: 2px solid #86efac;
+    box-shadow: 0 4px 0 #22c55e;
+}
+.intermediate:active { box-shadow: 0 1px 0 #22c55e; }
+
+.advanced {
+    background: #fae8ff;
+    border: 2px solid #e879f9;
+    box-shadow: 0 4px 0 #c084fc;
+}
+.advanced:active { box-shadow: 0 1px 0 #c084fc; }
+
+.projects {
+    background: #fef3c7;
+    border: 2px solid #fcd34d;
+    box-shadow: 0 4px 0 #f59e0b;
+}
+.projects:active { box-shadow: 0 1px 0 #f59e0b; }

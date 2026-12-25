@@ -1,0 +1,69 @@
+/* Phone-first & Desktop Responsive Optimization — Gamified Duo */
+html, body {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Safe-area support for notched phones */
+.bottom-nav {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.top-bar {
+    padding-top: max(14px, env(safe-area-inset-top));
+}
+
+/* Smooth horizontal scrolling for code boxes on mobile */
+.editor-code, .terminal-output, #theory-output {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 600px) {
+    .lesson-item { min-height: 64px; }
+    .action-buttons button, .task-btns button, .run-btn { min-height: 48px; }
+    .course-card { padding: 18px 10px; }
+    .course-card h3 { font-size: 15.5px; }
+    .header h1 { font-size: 24px; }
+    .action-buttons button { font-size: 14px; padding: 13px 10px; }
+    .lesson-info h4 { font-size: 14.5px; }
+    .code-editor, .task-code { font-size: 13.5px; }
+    .theory-box { margin: 12px; padding: 16px; }
+    .chat-input-area input { font-size: 16px; } /* prevents iOS auto-zoom */
+}
+
+/* Clean centered layout on tablets & desktop */
+@media (min-width: 820px) {
+    #home-screen, #lesson-screen, #theory-screen, #questions-screen, #account-screen {
+        max-width: 900px;
+        margin: 0 auto;
+        box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
+        min-height: 100vh;
+    }
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+    .chat-input-area {
+        max-width: 900px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .bottom-nav {
+        max-width: 900px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 18px 18px 0 0;
+        border-left: 2px solid #e2e8f0;
+        border-right: 2px solid #e2e8f0;
+    }
+    body.dark .bottom-nav {
+        border-left-color: #334155;
+        border-right-color: #334155;
+    }
+    #practice-screen {
+        max-width: 900px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
